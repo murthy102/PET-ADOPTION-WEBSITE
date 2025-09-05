@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paws & Hearts - Pet Adoption</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide-react@0.292.0/dist/lucide-react.js"></script>
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Tailwind CSS Configuration
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand-primary': '#8B5CF6', // A nice purple
+                        'brand-secondary': '#F472B6', // A friendly pink
+                        'brand-light': '#F5F3FF',
+                        'brand-dark': '#4C1D95',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-light text-gray-800 antialiased">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2 text-2xl font-bold text-brand-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart-pulse"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.7-1.44.7 2.88.7-1.44H15"/></svg>
+                <span>Paws & Hearts</span>
+            </a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="text-gray-600 hover:text-brand-primary transition duration-300">Home</a>
+                <a href="#pets" class="text-gray-600 hover:text-brand-primary transition duration-300">Pets</a>
+                <a href="#about" class="text-gray-600 hover:text-brand-primary transition duration-300">About</a>
+                <a href="#contact" class="text-gray-600 hover:text-brand-primary transition duration-300">Contact</a>
+            </div>
+            <a href="#" class="hidden md:block bg-brand-secondary text-white font-semibold px-5 py-2 rounded-lg hover:bg-opacity-90 transition-transform transform hover:scale-105 duration-300 open-donate-modal">
+                Donate a Pet
+            </a>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden">
+                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white">
+            <a href="#home" class="block py-2 px-6 text-sm text-gray-700 hover:bg-brand-light">Home</a>
+            <a href="#pets" class="block py-2 px-6 text-sm text-gray-700 hover:bg-brand-light">Pets</a>
+            <a href="#about" class="block py-2 px-6 text-sm text-gray-700 hover:bg-brand-light">About</a>
+            <a href="#contact" class="block py-2 px-6 text-sm text-gray-700 hover:bg-brand-light">Contact</a>
+            <a href="#" class="block py-3 px-6 text-sm bg-brand-secondary text-white text-center font-semibold rounded-b-lg open-donate-modal">Donate a Pet</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero-bg h-[60vh] md:h-[80vh] flex items-center justify-center text-white text-center">
+            <div class="container mx-auto px-6">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4 drop-shadow-lg">Find Your New Best Friend</h1>
+                <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto drop-shadow-md">Giving a home to a pet in need is one of the most rewarding things you can do.</p>
+                <a href="#pets" class="bg-brand-primary text-white font-bold py-3 px-8 rounded-lg text-lg hover:bg-brand-dark transition-transform transform hover:scale-105 duration-300">
+                    See Available Pets
+                </a>
+            </div>
+        </section>
+
+        <!-- Featured Pets Section -->
+        <section id="pets" class="py-20">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready for a Home</h2>
+                <p class="text-gray-600 mb-12 max-w-2xl mx-auto">These furry friends are waiting for a loving family. Your new companion could be just a click away.</p>
+                <div id="pet-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Pet cards will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="bg-white py-20">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="md:w-1/2">
+                        <img src="https://placehold.co/600x400/8B5CF6/FFFFFF?text=Our+Team" alt="Our Team with a happy dog" class="rounded-lg shadow-xl w-full">
+                    </div>
+                    <div class="md:w-1/2">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-4">Our Mission</h2>
+                        <p class="text-gray-600 mb-4 leading-relaxed">At Paws & Hearts, our mission is to rescue, rehabilitate, and rehome animals in need. We believe every pet deserves a safe and loving environment. We work tirelessly with our community of volunteers and fosters to provide the best care possible until we find them their forever homes.</p>
+                        <p class="text-gray-600 leading-relaxed">Since our founding in 2015, we've successfully placed over 5,000 pets with happy families. We are a non-profit organization funded entirely by donations from compassionate people like you.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section id="donate" class="cta-bg py-20 text-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Make a Difference</h2>
+                <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto">Your support helps us provide food, shelter, and medical care to animals in need. You can also give a pet a chance for a new home.</p>
+                <button class="bg-white text-brand-primary font-bold py-3 px-8 rounded-lg text-lg hover:bg-gray-200 transition-transform transform hover:scale-105 duration-300 open-donate-modal">
+                    Donate a Pet
+                </button>
+            </div>
+        </section>
+
+        <!-- Cancel Adoption Section -->
+        <section id="cancel-adoption" class="py-20 bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Need to Cancel an Adoption?</h2>
+                <p class="text-gray-600 mb-8 max-w-xl mx-auto">If your circumstances have changed, you can cancel your adoption request here by providing the unique order number you received.</p>
+                <div class="flex justify-center">
+                    <input type="text" id="cancel-order-input" placeholder="Enter your unique order number" class="w-full max-w-md p-3 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-brand-primary">
+                    <button id="cancel-order-btn" class="bg-red-500 text-white font-bold py-3 px-6 rounded-r-lg hover:bg-red-600 transition duration-300">Cancel</button>
+                </div>
+                <div id="cancel-message" class="mt-4 text-lg"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-brand-dark text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-2xl font-bold mb-2">Paws & Hearts</h3>
+            <p class="mb-6">
+                <a href="mailto:kurumurthym591@gmail.com" class="hover:text-brand-secondary">kurumurthym591@gmail.com</a> | 
+                <a href="tel:+919121XXXX05" class="hover:text-brand-secondary">+91 9121XXXX05</a>
+            </p>
+            <div class="flex justify-center space-x-6 mb-8">
+                <!-- Social media icons -->
+            </div>
+            <p class="text-gray-400 text-sm">&copy; 2024 Paws & Hearts. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Donate Pet Modal -->
+    <div id="donate-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50">
+        <div class="bg-white rounded-lg shadow-xl p-8 max-w-md w-full relative">
+            <button class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 close-modal">&times;</button>
+            <h3 class="text-2xl font-bold mb-6 text-center text-brand-primary">Donate a Pet</h3>
+            <form id="donate-form">
+                <div class="mb-4">
+                    <label for="pet-name" class="block text-gray-700 font-semibold mb-2">Pet's Name</label>
+                    <input type="text" id="pet-name" class="w-full p-2 border border-gray-300 rounded-lg" required>
+                </div>
+                <div class="mb-4">
+                    <label for="pet-breed" class="block text-gray-700 font-semibold mb-2">Breed</label>
+                    <input type="text" id="pet-breed" class="w-full p-2 border border-gray-300 rounded-lg" required>
+                </div>
+                <div class="mb-4">
+                    <label for="pet-age" class="block text-gray-700 font-semibold mb-2">Age</label>
+                    <input type="text" id="pet-age" class="w-full p-2 border border-gray-300 rounded-lg" required>
+                </div>
+                <div class="mb-4">
+                    <label for="pet-gender" class="block text-gray-700 font-semibold mb-2">Gender</label>
+                    <select id="pet-gender" class="w-full p-2 border border-gray-300 rounded-lg" required>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+                 <div class="mb-6">
+                    <label for="pet-img" class="block text-gray-700 font-semibold mb-2">Image URL</label>
+                    <input type="url" id="pet-img" placeholder="https://placehold.co/300x300" class="w-full p-2 border border-gray-300 rounded-lg" required>
+                </div>
+                <button type="submit" class="w-full bg-brand-primary text-white font-bold py-3 rounded-lg hover:bg-brand-dark transition duration-300">Submit Donation</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Adopt Pet Modal -->
+    <div id="adoption-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50">
+        <div class="bg-white rounded-lg shadow-xl p-8 max-w-md w-full relative">
+            <button class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 close-modal">&times;</button>
+            <h3 class="text-2xl font-bold mb-6 text-center text-brand-primary">Adoption Form</h3>
+            <form id="adoption-form">
+                <div class="mb-4 bg-gray-100 p-3 rounded-lg">
+                    <p class="text-gray-600 text-sm">You are adopting:</p>
+                    <p id="pet-to-adopt-info" class="font-bold text-lg text-brand-dark"></p>
+                </div>
+                <div class="mb-4">
+                    <label for="adopter-name" class="block text-gray-700 font-semibold mb-2">Your Name</label>
+                    <input type="text" id="adopter-name" class="w-full p-2 border border-gray-300 rounded-lg" required>
+                </div>
+                <div class="mb-4">
+                    <label for="adopter-phone" class="block text-gray-700 font-semibold mb-2">Phone Number</label>
+                    <input type="tel" id="adopter-phone" class="w-full p-2 border border-gray-300 rounded-lg" required>
+                </div>
+                <div class="mb-6">
+                    <label for="adopter-address" class="block text-gray-700 font-semibold mb-2">Address</label>
+                    <textarea id="adopter-address" rows="3" class="w-full p-2 border border-gray-300 rounded-lg" required></textarea>
+                </div>
+                <button type="submit" class="w-full bg-brand-primary text-white font-bold py-3 rounded-lg hover:bg-brand-dark transition duration-300">Finalize Adoption</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Adoption Confirmation Modal -->
+    <div id="confirmation-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50">
+        <div class="bg-white rounded-lg shadow-xl p-8 max-w-md w-full text-center">
+             <h3 class="text-2xl font-bold mb-4 text-green-600">Thank You!</h3>
+             <p class="text-gray-700 mb-4">Your adoption request is received. Your unique order number is:</p>
+             <p id="order-number" class="text-3xl font-bold text-brand-dark bg-gray-100 p-3 rounded-lg mb-6"></p>
+             <p class="text-gray-600 text-sm mb-6">Please keep this number safe. You will need it if you wish to cancel the adoption.</p>
+             <button class="w-full bg-brand-secondary text-white font-bold py-3 rounded-lg hover:bg-opacity-90 transition duration-300 close-modal">Close</button>
+        </div>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
+

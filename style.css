@@ -1,0 +1,12 @@
+/* Custom styles for better aesthetics */
+.hero-bg {
+    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://placehold.co/1600x900/666/fff?text=Happy+Dog+Playing');
+    background-size: cover;
+    background-position: center;
+}
+
+.cta-bg {
+    background-image: linear-gradient(to right, rgba(139, 92, 246, 0.9), rgba(244, 114, 182, 0.9)), url('https://placehold.co/1200x400/555/fff?text=Volunteers+With+Pets');
+    background-size: cover;
+    background-position: center;
+}
